@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delhi Football Academy | Where Journeys Begin</title>
+    <style>
+        /* Modern Sports Theme Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        :root {
+            --primary: #0f172a;      /* Deep Pitch Dark Blue */
+            --accent: #ccff00;       /* Neon Pitch Green / Electric Yellow */
+            --accent-dark: #aacc00;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+        .nav-links a {
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat fixed;
+            color: var(--text-light);
+            padding: 11rem 2rem 8rem;
+            text-align: center;
+        }
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        .hero p.tagline {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .hero p.sub-tagline {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Buttons Setup */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+            border: 2px solid var(--accent);
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-dark);
+            border-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Squad & Feature Badges */
+        .squad-ticker {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .hero-features span {
+            font-weight: 500;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Global Sections layout */
+        section {
+            padding: 6rem 2rem;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.15rem;
+            color: #64748b;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section Layout */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .about-text p {
+            margin-bottom: 2rem;
+            color: #475569;
+            font-size: 1.1rem;
+        }
+        .focus-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .focus-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: var(--bg-light);
+            padding: 1.2rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+        }
+        .focus-item strong {
+            display: block;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+        .about-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Programs Section Grid */
+        .bg-section {
+            background-color: var(--bg-light);
+        }
+        .grid-3-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .card p {
+            color: #475569;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+        .card .btn-link {
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card .btn-link:hover {
+            color: var(--accent-dark);
+        }
+
+        /* Why Choose Us List layout */
+        .why-box {
+            background: var(--primary);
+            color: var(--text-light);
+            border-radius: 12px;
+            padding: 4rem;
+        }
+        .why-box .section-title {
+            color: var(--text-light);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .why-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 6px;
+            border-top: 3px solid var(--accent);
+        }
+        .why-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        /* Timeline Journey Design */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #cbd5e1;
+            z-index: 1;
+        }
+        .timeline-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            flex: 1;
+            min-width: 160px;
+        }
+        .step-number {
+            width: 54px;
+            height: 54px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 0 6px #ffffff;
+            border: 2px solid var(--accent);
+        }
+        .timeline-step h4 {
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        /* Gallery Image Grid Layout */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Testimonials Design Layout */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 3rem 2.5rem;
+            border-radius: 8px;
+            position: relative;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #334155;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-card span {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        /* Final Call To Action (CTA) Section Layout */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 7rem 2rem;
+        }
+        .cta-section h2 {
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+        .cta-section .slots-alert {
+            display: block;
+            margin-top: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Footer Element */
+        footer {
+            background: #090d16;
+            color: #94a3b8;
+            padding: 5rem 2rem 2rem;
+            border-top: 4px solid var(--accent);
+        }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .footer-col h4 {
+            color: var(--text-light);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        .footer-col p {
+            margin-bottom: 0.8rem;
+        }
+        .footer-col a {
+            display: block;
+            margin-bottom: 0.6rem;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Dynamic Responsive Adjustments */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img { height: 320px; }
+            .timeline::before { display: none; }
+            .timeline { flex-direction: column; gap: 2rem; }
+            .timeline-step { display: flex; align-items: center; text-align: left; gap: 1.5rem; }
+            .step-number { margin: 0; shrink: 0; box-shadow: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Kept clean without heavy burger js menus */
+            .hero h1 { font-size: 2.4rem; }
+            .hero p.tagline { font-size: 1.1rem; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .cta-section h2 { font-size: 2rem; }
+            .why-box { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Delhi<span>FA</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#why-choose-us">Why Us</a></li>
+                    <li><a href="#journey">Journey</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="squad-ticker">
+                <span class="badge">U-8 Squad</span>
+                <span class="badge">U-12 Squad</span>
+                <span class="badge">U-16 Squad</span>
+                <span class="badge">Girls & Boys Elite Teams</span>
+            </div>
+            <h1>Where Delhi’s Young Footballers Begin Their Journey</h1>
+            <p class="tagline">Training. Discipline. Opportunity.</p>
+            <p class="sub-tagline">A platform for every boy and girl who dreams of the game.</p>
+            <div class="btn-group">
+                <a href="#cta" class="btn btn-primary">Join the Academy</a>
+                <a href="#cta" class="btn btn-secondary">Book a Trial Session</a>
+            </div>
+            <div class="hero-features">
+                <span>✓ Certified Coaches</span>
+                <span>✓ Safe Training Environments</span>
+                <span>✓ Structured Path Growth</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">More Than a Club. A Launchpad.</h2>
+            <p class="section-subtitle">We are building more than just footballers—we are shaping confident, disciplined individuals.</p>
+            
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Our academy provides a structured environment where young players learn the fundamentals of the game while developing fitness, teamwork, and resilience.</p>
+                    
+                    <div class="focus-list">
+                        <div class="focus-item">
+                            <div>
+                                <strong>Skill Development</strong>
+                                <span>Refining technical competence through modern, high-intensity coaching methodologies.</span>
+                            </div>
+                        </div>
+                        <div class="focus-item">
+                            <div>
+                                <strong>Discipline & Mental Strength</strong>
+                                <span>Building core character attributes, baseline physical fitness, and mental resilience.</span>
+                            </div>
+                        </div>
+                        <div class="focus-item">
+                            <div>
+                                <strong>Match Exposure</strong>
+                                <span>Providing consistent competitive experience and match exposures on the pitch.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80" alt="Youth Football Practice" class="about-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Our Programs</h2>
+            <p class="section-subtitle">Age-appropriate training pathways curated specifically to facilitate long-term skill acquisition.</p>
+            
+            <div class="grid-3-4">
+                <!-- Program 1 -->
+                <div class="card">
+                    <h3>Grassroots</h3>
+                    <p style="font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">6–9 Years</p>
+                    <p>A fun and engaging introduction to football, focused on building core baseline motor skills, coordination, and a genuine love for the game.</p>
+                    <a href="#cta" class="btn-link">Learn More &rarr;</a>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="card">
+                    <h3>Development</h3>
+                    <p style="font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">10–13 Years</p>
+                    <p>Structured tactical and foundational training designed to comprehensively build physical technique, situational awareness, and game understanding.</p>
+                    <a href="#cta" class="btn-link">Learn More &rarr;</a>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="card">
+                    <h3>Elite Training</h3>
+                    <p style="font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">14–18 Years</p>
+                    <p>High-performance coaching blueprints engineered carefully for serious competitive players aiming to pursue collegiate or career football leagues.</p>
+                    <a href="#cta" class="btn-link">Learn More &rarr;</a>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="card">
+                    <h3>Girls Football</h3>
+                    <p style="font-weight: 600; color: #64748b; margin-bottom: 0.5rem;">Dedicated Squads</p>
+                    <p>A dedicated, high-tier and highly empowering environment configured for female players to train hard, compete fiercely, and grow together.</p>
+                    <a href="#cta" class="btn-link">Learn More &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us">
+        <div class="container">
+            <div class="why-box">
+                <h2 class="section-title">Why Families Trust Us</h2>
+                <div class="why-grid">
+                    <div class="why-item">
+                        <h4>Expert Coaching</h4>
+                        <p>Our training models are completely mapped out and driven by highly passionate, fully certified professional coaches.</p>
+                    </div>
+                    <div class="why-item">
+                        <h4>Safe Environment</h4>
+                        <p>We maintain an inclusive, deeply encouraging, and elite level safe operational system across every practice session.</p>
+                    </div>
+                    <div class="why-item">
+                        <h4>Tournament Access</h4>
+                        <p>Players get standard exposure to scheduled regional match-ups, local tournaments, and competitive league brackets.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Player Journey Section -->
+    <section id="journey" class="bg-section">
+        <div class="container">
+            <h2 class="section-title">A Clear Path to Progress</h2>
+            <p class="section-subtitle">Every single player who steps onto our pitches enters a structured operational system built to foster progression.</p>
+            
+            <div class="timeline">
+                <div class="timeline-step">
+                    <div class="step-number">1</div>
+                    <h4>Join Academy</h4>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">2</div>
+                    <h4>Skill Assessment</h4>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">3</div>
+                    <h4>Structured Training</h4>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">4</div>
+                    <h4>Match Experience</h4>
+                </div>
+                <div class="timeline-step">
+                    <div class="step-number">5</div>
+                    <h4>Advanced Options</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Moments That Define The Journey</h2>
+            <p class="section-subtitle">From crucial tactical victories down to basic grassroots celebrations—explore real passion on display.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577223625856-4545d191844a?auto=format&fit=crop&w=400&q=80" alt="Training Drills">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1431324155629-1a6edd1dec8d?auto=format&fit=crop&w=400&q=80" alt="Team Match Match">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516567727245-ad8c68f3ec93?auto=format&fit=crop&w=400&q=80" alt="Youth Coach Guidance">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=400&q=80" alt="Soccer Kick Action">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="bg-section">
+        <div class="container">
+            <h2 class="section-title">Testimonials</h2>
+            <p class="section-subtitle">Read firsthand reviews from parents and competitive academy athletes active in our program.</p>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>“My child has not only improved immensely in football technical ability but also spiked forward massively in confidence and daily life discipline.”</p>
+                    <span>– Parent Review</span>
+                </div>
+                <div class="testimonial-card">
+                    <p>“The coaches here truly care about every individual player's technical growth and positional strategy. The team vibe is incredible.”</p>
+                    <span>– Active Player</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action Section -->
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2>Give Your Child The Game They Deserve</h2>
+            <p>Join a fast-growing competitive community where sports passion meets active infrastructure.</p>
+            <div class="btn-group">
+                <a href="https://wa.me/919999999999" target="_blank" class="btn btn-primary">Join Now</a>
+                <a href="https://wa.me/919999999999" target="_blank" class="btn btn-secondary">Book a Trial Session</a>
+            </div>
+            <span class="slots-alert">⚠️ Note: Limited structural slots available per operational batch.</span>
+        </div>
+    </section>
+
+    <!-- Footer Element -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Delhi FA Academy</h4>
+                <p>Nurturing professional standards and personal character through premium competitive football coaching infrastructure.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Academy Hub Locations</h4>
+                <p>📍 Main Training Complex, Delhi, India</p>
+                <p>📞 Phone: +91 XXXXX XXXXX</p>
+            </div>
+            <div class="footer-col">
+                <h4>Connect & Follow</h4>
+                <a href="https://wa.me/919999999999" target="_blank">💬 WhatsApp Chat Support</a>
+                <a href="#">📸 Instagram Handle</a>
+                <a href="#">👥 Facebook Page</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Delhi Football Academy. All structural rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+                              </html>
